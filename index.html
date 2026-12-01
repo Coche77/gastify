@@ -286,7 +286,7 @@
       <h2>Tus categorías</h2>
       <p style="color:var(--ink-soft);font-size:0.9rem;">Edítalas, bórralas o agrega las tuyas. Podrás cambiarlas después en Ajustes.</p>
       <div id="wizCatEditor"></div>
-      <button class="add-cat-btn" onclick="agregarCategoriaDraft()">+ Agregar categoría</button>
+      <button class="add-cat-btn" type="button" onclick="agregarCategoriaDraft('wizCatEditor')">+ Agregar categoría</button>
       <div class="modal-actions">
         <button class="btn-secondary" onclick="wizardGoStep1()">← Atrás</button>
         <button class="btn-primary" onclick="finalizarWizard()">Comenzar a usar la app ✓</button>
@@ -310,7 +310,7 @@
     <div class="settings-section">
       <h3>Categorías</h3>
       <div id="setCatEditor"></div>
-      <button class="add-cat-btn" onclick="agregarCategoriaDraft()">+ Agregar categoría</button>
+      <button class="add-cat-btn" type="button" onclick="agregarCategoriaDraft('setCatEditor')">+ Agregar categoría</button>
     </div>
 
     <div class="settings-section">
@@ -539,11 +539,13 @@ function renderCategoryEditor(containerId){
   });
 }
 function actualizarCategoriaDraft(idx, campo, valor){ draftCategorias[idx][campo] = valor; }
-function agregarCategoriaDraft(){
+function agregarCategoriaDraft(containerId){
   const color = CAT_PALETTE[draftCategorias.length % CAT_PALETTE.length];
   draftCategorias.push({ id: uid('cat'), name: 'Nueva categoría', icon: '📎', color });
-  const activeContainer = document.getElementById('wizCatEditor').closest('.modal-overlay').id === 'wizardOverlay' ? 'wizCatEditor' : 'setCatEditor';
-  renderCategoryEditor(activeContainer);
+  renderCategoryEditor(containerId);
+  const nameInput = document.getElementById(containerId).lastElementChild.querySelector('input:nth-of-type(2)');
+  nameInput.focus();
+  nameInput.select();
 }
 function borrarCategoriaDraft(idx){
   const catId = draftCategorias[idx].id;
